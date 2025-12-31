@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>簡易記事本</title>
+  <style>
+    :root { 
+      --bg:#F2F2F7; 
+      --surface:#FFFFFF;
+      --text:#1C1C1E; 
+      --muted:#8E8E93; 
+      --separator:#D1D1D6;
+      --primary:#0A84FF;
+      --shadow:0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
+      --radius:14px;
+    }
+    * { box-sizing: border-box }
+    body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,system-ui,Segoe UI,Roboto,Arial,sans-serif }
+    .container { max-width: 740px; margin: 0 auto }
+    h1 { font-size:28px; font-weight:700; letter-spacing:-0.01em; margin:0 0 16px }
+    .card { background:var(--surface); border:1px solid var(--separator); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow) }
+    textarea { width:100%; min-height:120px; padding:12px; border:1px solid var(--separator); border-radius:12px; resize:vertical; font-size:16px; line-height:1.6; outline:none }
+    textarea:focus { border-color:#9EC8FF; box-shadow:0 0 0 4px rgba(10,132,255,.15) }
+    .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px }
+    button { height:40px; padding:0 16px; border-radius:999px; border:1px solid transparent; background:var(--primary); color:#fff; font-weight:600; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.08) }
+    button:disabled { opacity:.6; cursor:not-allowed }
+    button:hover { filter:brightness(1.03) }
+    button:active { transform: translateY(1px) }
+    .list { margin-top:16px }
+    .list h2 { font-size:15px; margin:0 0 8px; color:var(--muted); font-weight:600 }
+    .group { background:var(--surface); border:1px solid var(--separator); border-radius:20px; overflow:hidden; box-shadow:var(--shadow) }
+    ul { list-style:none; margin:0; padding:0 }
+    li { padding:14px 16px; white-space:pre-wrap; word-wrap:break-word; border-bottom:1px solid var(--separator) }
+    li:last-child { border-bottom:none }
+    .empty { color:var(--muted); font-size:14px; padding:12px 0 }
+  </style>
+  </head>
+<body>
+  <div class="container">
+    <h1>簡易記事本</h1>
+    <div class="card">
+      <textarea id="noteInput" placeholder="在此輸入內容"></textarea>
+      <div class="actions">
+        <button id="saveBtn">儲存</button>
+      </div>
+    </div>
+    <div class="list">
+      <h2>列表</h2>
+      <div id="empty" class="empty">暫無內容</div>
+      <div class="group">
+        <ul id="noteList"></ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    const input = document.getElementById('noteInput');
+    const save = document.getElementById('saveBtn');
+    const list = document.getElementById('noteList');
+    const empty = document.getElementById('empty');
+
+    function renderEmpty() {
+      empty.style.display = list.children.length ? 'none' : 'block';
+    }
+
+    function addNote(text) {
+      const li = document.createElement('li');
+      li.textContent = text;
+      list.appendChild(li);
+      renderEmpty();
+    }
+
+    save.addEventListener('click', function() {
+      const value = input.value.trim();
+      if (!value) return;
+      addNote(value);
+      input.value = '';
+      input.focus();
+    });
+
+    renderEmpty();
+  </script>
+</body>
+</html>
